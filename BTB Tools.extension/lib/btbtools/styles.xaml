@@ -1,0 +1,117 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- The BTB colours -->
+    <SolidColorBrush x:Key="BTBBlue" Color="#0033A0"/>
+    <SolidColorBrush x:Key="BTBLightBlue" Color="#E6ECF7"/>
+    <SolidColorBrush x:Key="BTBYellow" Color="#FFD500"/>
+    <SolidColorBrush x:Key="BTBCream" Color="#FAF8F1"/>
+    <SolidColorBrush x:Key="BTBWhite" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="BTBBorder" Color="#E8E4D5"/>
+    <SolidColorBrush x:Key="BTBText" Color="#0F172A"/>
+    <SolidColorBrush x:Key="BTBSmallText" Color="#475569"/>
+
+    <!-- The bridge mark, drawn as shapes so it stays sharp at any size -->
+    <DrawingImage x:Key="BTBLogo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M0,8 L118,101 M0,8 L-118,101 M0,32 L87.667,101 M0,32 L-87.667,101 M0,56 L57.333,101 M0,56 L-57.333,101 M0,80 L27,101 M0,80 L-27,101">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#0033A0" Thickness="7" StartLineCap="Round" EndLineCap="Round"/>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#0033A0" Geometry="F1 M-121,101 H121 V123 H-121 Z M-9,0 H9 V253 H-9 Z"/>
+                <GeometryDrawing Brush="#0033A0" Geometry="M 27 133 L 81 133 A 28 28 0 0 1 109 161 L 109 225 A 28 28 0 0 1 81 253 L 27 253 Z M 49 155 L 81 155 A 6 6 0 0 1 87 161 L 87 176 A 6 6 0 0 1 81 182 L 49 182 Z M 49 204 L 81 204 A 6 6 0 0 1 87 210 L 87 225 A 6 6 0 0 1 81 231 L 49 231 Z"/>
+                <GeometryDrawing Brush="#0033A0" Geometry="M -109 133 L -55 133 A 28 28 0 0 1 -27 161 L -27 225 A 28 28 0 0 1 -55 253 L -109 253 Z M -87 155 L -55 155 A 6 6 0 0 1 -49 161 L -49 176 A 6 6 0 0 1 -55 182 L -87 182 Z M -87 204 L -55 204 A 6 6 0 0 1 -49 210 L -49 225 A 6 6 0 0 1 -55 231 L -87 231 Z"/>
+                <GeometryDrawing Brush="#FFD500" Geometry="M-12,100 H12 V124 H-12 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Text -->
+    <Style x:Key="BTBTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource BTBBlue}"/>
+    </Style>
+    <Style x:Key="BTBBody" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Foreground" Value="{StaticResource BTBText}"/>
+    </Style>
+    <Style x:Key="BTBSmall" TargetType="TextBlock" BasedOn="{StaticResource BTBBody}">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource BTBSmallText}"/>
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="BTBMainButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="MinWidth" Value="92"/>
+        <Setter Property="Padding" Value="18,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background" Value="{StaticResource BTBBlue}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BTBBlue}"/>
+        <Setter Property="Foreground" Value="{StaticResource BTBWhite}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Ring" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent" Padding="1">
+                        <Border x:Name="Face" CornerRadius="5" BorderThickness="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Opacity" Value="0.85"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{StaticResource BTBYellow}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BTBQuietButton" TargetType="Button" BasedOn="{StaticResource BTBMainButton}">
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Background" Value="{StaticResource BTBWhite}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BTBBorder}"/>
+        <Setter Property="Foreground" Value="{StaticResource BTBText}"/>
+    </Style>
+
+    <!-- A card to choose from: light blue with a blue edge when selected -->
+    <Style x:Key="BTBChoiceCard" TargetType="RadioButton">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Card" CornerRadius="8" BorderThickness="2" Padding="14"
+                            Background="{StaticResource BTBWhite}"
+                            BorderBrush="{StaticResource BTBBorder}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BTBSmallText}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Card" Property="Background" Value="{StaticResource BTBLightBlue}"/>
+                            <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BTBBlue}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

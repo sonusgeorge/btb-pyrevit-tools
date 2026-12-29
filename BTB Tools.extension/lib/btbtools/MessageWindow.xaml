@@ -1,0 +1,16 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BTB Tools" Width="400" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BTBCream}">
+    <StackPanel x:Name="page" Margin="24,20,24,20">
+        <DockPanel>
+            <Image Source="{StaticResource BTBLogo}" Height="38" Margin="0,0,14,0"/>
+            <TextBlock x:Name="heading" Style="{StaticResource BTBTitle}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock x:Name="message" Style="{StaticResource BTBBody}" Margin="0,18,0,22"/>
+        <Button Content="OK" Style="{StaticResource BTBMainButton}" HorizontalAlignment="Right"
+                IsDefault="True" Click="close_click"/>
+    </StackPanel>
+</Window>

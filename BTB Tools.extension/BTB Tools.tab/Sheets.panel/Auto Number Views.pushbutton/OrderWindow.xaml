@@ -1,0 +1,84 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BTB Tools" Width="460" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BTBCream}">
+    <Window.Resources>
+        <!-- One small numbered view in the pictures -->
+        <Style x:Key="View" TargetType="Border">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BTBBlue}"/>
+            <Setter Property="Background" Value="{StaticResource BTBWhite}"/>
+        </Style>
+        <Style x:Key="FirstView" TargetType="Border" BasedOn="{StaticResource View}">
+            <Setter Property="Background" Value="{StaticResource BTBYellow}"/>
+        </Style>
+        <Style x:Key="Number" TargetType="TextBlock" BasedOn="{StaticResource BTBBody}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel x:Name="page" Margin="24,20,24,20">
+        <DockPanel>
+            <Image Source="{StaticResource BTBLogo}" Height="44" Margin="0,0,14,0"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Auto Number Views" Style="{StaticResource BTBTitle}"/>
+                <TextBlock x:Name="sheet_info" Style="{StaticResource BTBSmall}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock Text="How should the views be numbered?" Style="{StaticResource BTBBody}" Margin="0,20,0,10"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <RadioButton x:Name="by_row" Style="{StaticResource BTBChoiceCard}" IsChecked="True">
+                <StackPanel>
+                    <UniformGrid Columns="2" HorizontalAlignment="Center">
+                        <Border Style="{StaticResource FirstView}"><TextBlock Text="1" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="2" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="3" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="4" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="5" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="6" Style="{StaticResource Number}"/></Border>
+                    </UniformGrid>
+                    <TextBlock Text="By row" Style="{StaticResource BTBBody}" FontWeight="SemiBold" TextAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Left to right, then down" Style="{StaticResource BTBSmall}" TextAlignment="Center"/>
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton x:Name="by_column" Grid.Column="2" Style="{StaticResource BTBChoiceCard}">
+                <StackPanel>
+                    <UniformGrid Columns="2" HorizontalAlignment="Center">
+                        <Border Style="{StaticResource FirstView}"><TextBlock Text="1" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="4" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="2" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="5" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="3" Style="{StaticResource Number}"/></Border>
+                        <Border Style="{StaticResource View}"><TextBlock Text="6" Style="{StaticResource Number}"/></Border>
+                    </UniformGrid>
+                    <TextBlock Text="By column" Style="{StaticResource BTBBody}" FontWeight="SemiBold" TextAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Top to bottom, then right" Style="{StaticResource BTBSmall}" TextAlignment="Center"/>
+                </StackPanel>
+            </RadioButton>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button Content="Cancel" Style="{StaticResource BTBQuietButton}" Margin="0,0,8,0"
+                    IsCancel="True" Click="close_click"/>
+            <Button Content="Number views" Style="{StaticResource BTBMainButton}"
+                    IsDefault="True" Click="number_click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
